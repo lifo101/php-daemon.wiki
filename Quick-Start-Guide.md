@@ -4,7 +4,7 @@ Adding the library to your application is very simple:
 1. Add the library to your composer.json: `composer require lifo/php-daemon`
 1. _that's it_
 
-## Setup basic Daemon
+## Setup Basic Daemon
 A **real** daemon application will require a few things to make it more useful then some of the examples you may have seen so far. Sure, in just a few lines of code you can have a daemon up and running but it won't be very interesting. Here, we'll setup a daemon that uses the `FileLock` plugin so the daemon will only allow 1 instance to run at a time. We'll use a few common configuration settings. And we'll listen for some [[Events]] and act on them.
 
 ### QuickStartDaemon Code
