@@ -1,7 +1,9 @@
 ## Synopsis
 The abstract `Daemon` class is the entry point for any daemon you want to create. It is a [Singleton](https://en.wikipedia.org/wiki/Singleton_pattern) so only one daemon instance can be used in an application.
 
-User code only has to implement the `execute` method in order to have a fully working Daemon. Below is an example of a bare bones daemon for example purposes _(5 lines of code overall!)_. You can run this snippet in the root of your application _(where `composer.json` is)_. Pressing ^C will exit the daemon. 
+User code only has to implement the `execute` method in order to have a fully working Daemon. Below is an example of a bare bones daemon. You can run this snippet in the root of your application _(where `composer.json` is)_.
+
+Pressing ^C will exit the daemon. 
 
 ```php
 require __DIR__ . '/vendor/autoload.php';
@@ -43,4 +45,4 @@ The Daemon has many configuration methods available to change it's behavior. Som
 - `setDebugLevel(3)` - Set debugging level.
 - _... etc ..._
 
-Any custom configuration you want to set must _\[mostly]_ be done before you call the `run()` method.
+Any custom configuration you want to set must be done before you call the `run()` method.
