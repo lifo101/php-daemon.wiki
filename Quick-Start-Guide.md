@@ -76,6 +76,3 @@ QuickStartDaemon::getInstance()
 ```
 
 The daemon will now run! If you want to see the `FileLock` plugin actually work then either try to run the daemon in another window or call `setDaemonize(true)` and then try to run multiple instances of the daemon. Note: if you daemonize it, you can run `kill -INT {pid}` to kill the process. Look at the daemon log to see it's PID.
-
----
-_to be continued..._
