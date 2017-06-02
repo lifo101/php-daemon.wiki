@@ -31,6 +31,9 @@ You can call `Daemon::setOutput($output)` to change the destination of where out
   - `resource` - A `stream` resource (eg: handle from `fopen`) or a file handle constant: STDERR, STDOUT.
   - `string` - A filename. The file will be opened and all messages will be written to the file.
 
+## Features
+The logging routines can automatically detect when the log file is rotated, renamed or deleted from an external process. When this occurs the log will be re-opened and logging will continue w/o any hiccups! Currently, `Daemon::$advancedLogChecks` must be enabled for this feature to work.
+
 ## Log Trait
 The php-daemon library includes a `LogTrait` trait that allows any class to use and be able to easily use the above methods (except `fatalError()`) to log to the daemon. This trait also includes a special method `setLogArguments($args[], $type = 'log')` that allows your class to override how the final message is logged. By default the `LogTrait` will prepend the base class name in front of all messages.
 
