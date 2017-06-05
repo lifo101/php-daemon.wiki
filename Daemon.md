@@ -53,7 +53,7 @@ When the `run()` method is called on your daemon a couple of things happen befor
 
 1. `Daemon::validateEnvironment()` is called. The environment is checked for dependencies. Such as, making sure the PCNTL extension is available, etc.
 1. If `Daemon::$daemonize` is `TRUE` then the daemon will fork into the background.
-1. `Daemon::setupSignals()` is called. The daemon will now catch all available signals. User-land code should **never** call `pcntl_signal()` to catch signals. Instead, you should listen for the `DaemonEvents::ON_SIGNAL` event by calling `Daemon::on(DaemonEvents::ON_SIGNAL, callable)'.
+1. `Daemon::setupSignals()` is called. The daemon will now catch all available signals. User-land code should **never** call `pcntl_signal()` to catch signals. Instead, you should listen for the `DaemonEvents::ON_SIGNAL` event by calling `Daemon::on(DaemonEvents::ON_SIGNAL, callable)`.
 1. `Daemon::initialize()` is called (_by default it does nothing_). Your daemon can optionally override this method to add your own custom initialization. This is where you would setup any [[Plugins]], [[Workers]] or [[Event|Events]] handlers. Or, any other initialization that is required for your daemon.
 1. `DaemonEvent::ON_INIT` event is dispatched. This event mainly allows [[Plugins]] to do their own initialization when the daemon is initialized. User-land code can also listen for this event and do extra initialization, but there's no reason to do that since you can override the `initialize()` method.
 1. The main [[Event Loop]] starts up and your `execute()` will get called every loop cycle.
