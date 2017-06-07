@@ -29,8 +29,8 @@ A special `AbstractPlugin` class is available to extend that adds a little extra
 # Using Plugins
 Using a Plugin is easy. First add it to your Daemon in the `Daemon::initialize` method. You can add a plugin in different ways:
 - A class instance. EG: `new MyPlugin()`
-- A class name _(as a string)_. When passed as a FQCN string plugins can be lazily loaded. Meaning they will not actually 
-  be created until the first you use a plugin.
+- A class name _(as a string)_. When passed as a FQCN string plugins can be lazily loaded. Meaning, they will not actually 
+  be created until the first time you use the plugin.
 
 ```php
 class MyDaemon extends Daemon {
