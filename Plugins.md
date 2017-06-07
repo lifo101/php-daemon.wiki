@@ -1,7 +1,7 @@
 ## Synopsis
 Plugins provide a standard way to inject custom code into the [[Daemon]] w/o having to modify any Daemon code directly. Some Plugins may provide public methods that your Daemon code can use to perform different functions. Or a Plugin might provide no public methods and instead can listen to [[Events]] and do things behind-the-scenes. Or maybe do both.
 
-A simple `PluginInterface` is defined that you must implement to make a Plugin. Any public methods you define will be available to the calling code as usual. All calls to plugin methods are done in the main process and are not forked.
+A simple `PluginInterface` is defined that you must implement to make a Plugin. Any public methods you define will be available to the calling code as usual. All calls to plugin methods are done in the current process and are not forked.
 
 ```php
 namespace Lifo\Daemon\Plugin;
