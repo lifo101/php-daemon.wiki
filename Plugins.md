@@ -71,5 +71,7 @@ class MyDaemon extends Daemon {
 All plugins are available to all children [[Tasks]] and [[Workers]] you create. It's sometimes important to make sure your plugin understands what scope it's in so it doesn't do something it shouldn't. The scope is going to be either `parent` or `child`. If you use a plugin in your main Daemon code then you're in the `parent`. Otherwise, if you use a plugin from any [[Task]] or [[Worker]] then you're be in a forked `child`. You can tell what scope you're in by calling: 
 - `Daemon::isParent()`
 
+It's important to understand that Plugins do not share state between forked processes. If a [[Worker|Workers]] uses a plugin to do something and then stores a value in the plugin, another [[Worker|Workers]] will not have the same state on that same plugin.
+
 ## Plugin Life Time
 Plugins will be available during the entire life cycle of your daemon. Even when the Daemon is in `shutdown` mode. All plugins will be garbage collected when the daemon completes it's shutdown procedure.
