@@ -11,6 +11,7 @@ The **PHP Daemon** library allows you to easily create stable, robust and long r
 - [[Signal Handling]] - _Intercept signals from the Operating System_
 - [[Events]] - _Intercept various events during the Daemon life cycle_
 - [[Plugins]] - _extend the daemon using reusable and shareable code_
+- [[Stats]] - _Automatic daemon stats_
 - [[Tasks]] - _light weight, single run and forget processes_
 - [[Workers]] - _The workhorse of your daemon_
  
