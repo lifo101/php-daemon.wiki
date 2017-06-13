@@ -85,7 +85,7 @@ A little more care has to go into making sure the data returned is the data you 
               $this->error("Worker PID %d died while processing request %s(%s)", 
                 $call->getPid(), 
                 $call->getMethod(), 
-                implode(', ', $call->getArguments()
+                implode(', ', $call->getArguments())
               );
               break;
             default:
