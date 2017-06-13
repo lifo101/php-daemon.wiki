@@ -20,7 +20,7 @@ When you add a Worker to your daemon, what you actually get returned to you is a
 
 When a Worker exits (or killed by the OS), the [[ProcessManager]] Plugin will reap it and the Mediator will clean it up, as needed, sending any results (or exceptions) to the parent process. You never have to worry about a rogue Worker process (unless your code runs-amok and kills memory/cpu).
 
-If your Worker is a Closure or callable, all you can do is call the Worker and get a result. If, however, your Worker is just a plain old object. Any `public` method defined in your worker will be available to be called and processed in the background. This way your worker can do all sorts of things, as needed by your business logic.
+If your Worker is a Closure or callable, all you can do is call the Worker and get a result. If, however, your Worker is a plain object. Any `public` method defined in your worker will be available to be called and processed in the background. This way your worker can do all sorts of things, as needed by your business logic. Your Worker must not contain any overlapping public methods that the Mediator also contains. If this occurs an exception is thrown.
 
 ## Example
 An example of a very trivial worker.
