@@ -8,10 +8,10 @@ To create a Worker, you call `Daemon::addWorker($worker, $alias = null, $ipc = n
 - An object instance that **optionally** implements `WorkerInterface`: `new MyWorker()`. A worker can always just be a 
   plain old object. Implementing `WorkerInterface` allows your worker to have an `initialize()` method of it's own that 
   will get called in the forked process once.
-- A FQCN string: `'Lifo\Daemon\Worker\SimpleWorker'`. The class will be instantiated the **parent** process since the 
+- A FQCN string: `'Lifo\Daemon\Worker\SimpleWorker'`. The class will be instantiated in the **parent** process since the 
   parent needs a copy of the object to do it's magic.
 
-The `$alias` will default to the `snake_case` of the `$worker` class name with any trailing '_worker' string stripped off. If your worker is a `Closure` then the alias will always literally be 'closure', so you'll probably want to provide an alias in those cases.
+The `$alias` will default to the `snake_case` of the `$worker` class name with any trailing '_worker' string stripped off. If your worker is a `Closure` then the alias will always literally be 'closure', so you'll probably want to provide an alias in those cases. All workers must have a unique alias. If you attempt to create two different workers with the same alias an exception will be thrown.
 
 The `$ipc` will default to `\Lifo\Daemon\IPC\SysV` which will use Shared Memory and Message Queues for parent/worker communication.
 
