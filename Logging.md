@@ -20,7 +20,7 @@ Uses `error()` to do the actual output.
 
 - **`debug([int $level = 1], string $msg, $args[]...)`**  
 **`debug($msg, $args[]...)`**  
-Log a debug message. This method has an extra parameter that allows you to set the level of the debug message. By default the level is **1**. If you do not specify a level then the first parameter can be the $msg instead. If you do special the **$level it has to be an integer (1)** and not a string representing an integer ("1").
+Log a debug message. This method has an extra parameter that allows you to set the level of the debug message. By default the level is **1**. If you do not specify a level then the first parameter can be the $msg instead. If you do specify the **$level** it has to be an integer (1) and not a string representing an integer ("1").
 Uses `log()` to do the actual output.
 
 - **`output(string $msg)`**
