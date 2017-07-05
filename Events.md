@@ -74,7 +74,7 @@ Event fired when the daemon goes into shutdown mode. This is the last method cal
 _Receives an `DaemonEvent` object._
 
 ### **ON_SIGNAL**
-Event fired every time an OS Signal is caught. Handlers should do as little as possible within this event. See [[Signal Handlers]] for more information on catching this event.  
+Event fired every time an OS Signal is caught. Handlers should do as little as possible within this event. See [[Signal Handling]] for more information on catching this event.  
 Receives an `SignalEvent` object.
 
 ### **ON_STATS**
