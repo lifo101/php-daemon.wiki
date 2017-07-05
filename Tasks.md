@@ -26,7 +26,7 @@ $this->task(new MyTask($arg1, $arg2));
 ```
 
 ### Resources
-Remember that tasks are not cheap. Every time a task is run a new background `process` is started, with a copy of the memory footprint of your parent process. It then has to be reaped and memory reclaimed. If you're starting lots of tasks every loop cycle you may notice degradation of your daemon. Plan your tasks appropriately. Soemtimes, instead of lots of little tasks, maybe group logic into bigger tasks that do more.
+Remember that tasks are not cheap. Every time a task is run a new background `process` is started, with a copy of the memory footprint of your parent process. It then has to be reaped and memory reclaimed. If you're starting lots of tasks every loop cycle you may notice degradation of your daemon. Plan your tasks appropriately. Sometimes, instead of lots of little tasks, maybe group logic into bigger tasks that do more.
 
 ## Closure
 ```php
