@@ -17,7 +17,7 @@ Any extra arguments given to `Daemon::task($task, [$arg1, $arg2, ...])` will be 
 // passing arguments to Closures
 $this->task(function() use ($arg1, $arg2) {});
 // or
-$this->task(function() {}, $arg1, $arg2);
+$this->task(function($arg1, $arg2) {}, $arg1, $arg2);
 
 // passing arguments to objects.
 $this->task(new MyTask(), $arg1, $arg2);
